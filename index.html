@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALX Networks</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #070707;
+      --bg-soft: #0f0f0f;
+      --card: rgba(255, 255, 255, 0.04);
+      --card-2: rgba(0, 0, 0, 0.35);
+      --text: #ffffff;
+      --muted: #b0b0b0;
+      --muted-2: #7d7d7d;
+      --border: #262626;
+      --orange: #ff9900;
+      --orange-2: #ffb340;
+      --orange-3: #ff7b00;
+      --shadow: 0 0 40px rgba(255, 153, 0, 0.18);
+      --radius: 28px;
+      --max-width: 1200px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(255, 153, 0, 0.18), transparent 22%),
+        radial-gradient(circle at left, rgba(255, 123, 0, 0.12), transparent 20%),
+        linear-gradient(#070707, #070707);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 42px 42px;
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(5, 5, 5, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-wrap {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 34px;
+      flex: 1;
+    }
+
+    .nav-menu a {
+      color: #f1f1f1;
+      font-size: 16px;
+      font-weight: 500;
+      position: relative;
+      transition: 0.25s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    #inicio {
+      scroll-margin-top: 110px;
+    }
+
+    #sobre,
+    #servicos,
+    #contato {
+      scroll-margin-top: 110px;
+    }
+
+    .hero {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .hero {
+      padding: 90px 0 70px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 153, 0, 0.28);
+      background: rgba(255, 153, 0, 0.10);
+      color: #ffc266;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: 60px;
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      max-width: 720px;
+    }
+
+    .hero p.main-text {
+      margin-top: 24px;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      padding: 0 28px;
+      border-radius: 18px;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #000;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: var(--orange-2);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid #353535;
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 153, 0, 0.55);
+      background: rgba(255, 153, 0, 0.08);
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+      max-width: 660px;
+    }
+
+    .highlight-item {
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 18px;
+      color: #d0d0d0;
+      font-size: 14px;
+    }
+
+    .hero-card-wrap {
+      position: relative;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 153, 0, 0.18);
+      filter: blur(90px);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 153, 0, 0.18);
+      background: rgba(12, 12, 12, 0.90);
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+    }
+
+    .card-header small {
+      display: block;
+      color: #7f7f7f;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+
+    .card-header strong {
+      font-size: 20px;
+    }
+
+    .mini-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 153, 0, 0.25);
+      background: rgba(255, 153, 0, 0.10);
+      color: #ffc266;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .hero-panel {
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #111111, #171717 50%, #0c0c0c);
+      padding: 30px;
+    }
+
+.logo-box {
+  width: 100%;
+  text-align: center;
+  margin: 0 auto 30px;
+  display: flex; align-items: center; justify-content: center;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.logo-box img {
+  width: 220px;  /* controla o tamanho direto aqui */
+  height: auto;
+  filter: drop-shadow(0 0 25px rgba(255, 153, 0, 0.25));
+}
+
+    .metric {
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .metric:last-child {
+      margin-bottom: 0;
+    }
+
+    .metric span {
+      display: block;
+      font-size: 14px;
+      color: #a5a5a5;
+      margin-bottom: 10px;
+    }
+
+    .bar {
+      height: 9px;
+      background: #232323;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--orange-3), var(--orange));
+    }
+
+    .info-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      position: relative;
+      z-index: 1;
+    }
+
+    .info-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding: 30px 0;
+    }
+
+    .info-box {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d6d6d6;
+      font-size: 15px;
+    }
+
+    .section-label {
+      color: var(--orange-2);
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 48px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 38px;
+      align-items: start;
+    }
+
+    .about-text {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.9;
+      max-width: 760px;
+    }
+
+    .about-card {
+      border-radius: 28px;
+      border: 1px solid rgba(255, 153, 0, 0.18);
+      background: linear-gradient(135deg, rgba(255, 153, 0, 0.10), rgba(255, 255, 255, 0.02));
+      padding: 22px;
+    }
+
+    .about-card-inner {
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 22px;
+      padding: 26px;
+    }
+
+    .about-card-inner + .about-card-inner {
+      margin-top: 12px;
+    }
+
+    .about-card-inner small {
+      display: block;
+      color: #8a8a8a;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .about-card-inner strong {
+      font-size: 22px;
+      line-height: 1.4;
+    }
+
+    .services-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .services-head p {
+      max-width: 500px;
+      color: var(--muted-2);
+      font-size: 17px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .service-card {
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 28px;
+      transition: 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 153, 0, 0.35);
+      background: rgba(255, 153, 0, 0.06);
+    }
+
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 153, 0, 0.20);
+      background: rgba(255, 153, 0, 0.10);
+      font-size: 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 20px rgba(255, 153, 0, 0.08);
+    }
+
+    .service-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .contact-box {
+      border-radius: 32px;
+      border: 1px solid rgba(255, 153, 0, 0.18);
+      background: linear-gradient(90deg, rgba(255, 153, 0, 0.10), rgba(17, 17, 17, 0.9), rgba(10, 10, 10, 0.95));
+      padding: 34px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-box p {
+      margin-top: 14px;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    footer {
+      padding: 0 0 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-line {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      color: #8d8d8d;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-wrap {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 16px 0;
+      }
+
+      .nav-menu {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 18px 26px;
+      }
+
+      .brand img {
+        width: 160px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      h2 {
+        font-size: 38px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .services-head {
+        grid-template-columns: 1fr;
+      }
+
+      .info-strip-grid,
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        position: relative;
+      }
+
+      .nav-wrap {
+        min-height: auto;
+      }
+
+      .nav-menu {
+        gap: 14px 20px;
+      }
+
+      .nav-menu a {
+        font-size: 15px;
+      }
+
+      .brand img {
+        width: 145px;
+      }
+
+      .section,
+      .hero {
+        padding: 70px 0;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      h2 {
+        font-size: 30px;
+      }
+
+      .highlight-grid,
+      .info-strip-grid,
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-box,
+      .hero-card,
+      .service-card,
+      .about-card {
+        padding: 20px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <img src="LOGOCA.png" alt="ALX Networks" />
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn btn-primary nav-cta" href="https://wa.me/5564993223416?text=Olá,%20quero%20falar%20com%20a%20ALX%20Networks" target="_blank">
+        Fale no WhatsApp
+      </a>
+    </div>
+  </header>
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge">ALX Networks • Infraestrutura, Segurança e Monitoramento</div>
+        <h1>Conectividade, segurança e performance para a sua empresa.</h1>
+        <p class="main-text">
+          A ALX Networks entrega consultoria, projetos e implementação de redes Wi-Fi,
+          gestão e monitoramento de ambientes corporativos, além de soluções com
+          Fortigate, MikroTik, Zabbix e Grafana.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/5564993223416?text=Olá,%20quero%20um%20orçamento%20da%20ALX%20Networks" target="_blank">
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn-secondary" href="#servicos">Ver serviços</a>
+        </div>
+
+        <div class="highlight-grid">
+          <div class="highlight-item">Soluções para empresas de todos os portes</div>
+          <div class="highlight-item">Projetos com foco em desempenho e segurança</div>
+          <div class="highlight-item">Monitoramento proativo com alertas e dashboards</div>
+          <div class="highlight-item">Experiência com Fortigate, MikroTik, Zabbix e Grafana</div>
+        </div>
+      </div>
+
+      <div class="hero-card-wrap">
+        <div class="hero-glow"></div>
+        <div class="hero-card">
+         <!-- <div class="card-header">
+            <div>
+              <small>Empresa</small>
+              <strong>ALX Networks</strong>
+            </div>
+            <div class="mini-badge">Network Solutions</div>
+          </div>-->
+
+          <div class="hero-panel">
+            <div class="logo-box">
+              <img src="LOGOCA.png" alt="Logo ALX Networks" />
+            </div>
+
+            <div class="metric">
+              <span>Monitoramento</span>
+              <div class="bar"><div class="bar-fill" style="width: 88%;"></div></div>
+            </div>
+
+            <div class="metric">
+              <span>Segurança</span>
+              <div class="bar"><div class="bar-fill" style="width: 92%;"></div></div>
+            </div>
+
+            <div class="metric">
+              <span>Performance</span>
+              <div class="bar"><div class="bar-fill" style="width: 90%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-strip">
+    <div class="container info-strip-grid">
+      <div class="info-box">Wi-Fi corporativo com foco em cobertura e estabilidade</div>
+      <div class="info-box">Monitoramento com dashboards em tempo real</div>
+      <div class="info-box">Proteção e segmentação com Fortigate</div>
+      <div class="info-box">Implantação e gestão com MikroTik</div>
+    </div>
+  </section>
+
+  <section class="section" id="sobre">
+    <div class="container about-grid">
+      <div>
+        <div class="section-label">Sobre a empresa</div>
+        <h2>Tecnologia aplicada à operação real do seu negócio.</h2>
+        <p class="about-text">
+          A ALX Networks atua com soluções de infraestrutura e segurança para ambientes
+          corporativos, entregando desde a consultoria inicial até a implementação e o
+          acompanhamento contínuo da rede. O objetivo é garantir conectividade estável,
+          visibilidade da operação e proteção para a empresa funcionar com confiança.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-card-inner">
+          <small>Especialidades</small>
+          <strong>Fortigate • MikroTik • Zabbix • Grafana</strong>
+        </div>
+        <div class="about-card-inner">
+          <small>Atendimento</small>
+          <strong>Projetos, implantação e gestão contínua</strong>
+        </div>
+        <div class="about-card-inner">
+          <small>Foco</small>
+          <strong>Desempenho, segurança e monitoramento</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="services-head">
+        <div>
+          <div class="section-label">Serviços</div>
+          <h2>O que a ALX Networks oferece</h2>
+        </div>
+        <p>
+          Soluções completas para estruturar, proteger, monitorar e evoluir a infraestrutura de rede da sua empresa.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-box">🧠</div>
+          <h3>Consultoria em Redes</h3>
+          <p>Diagnóstico, planejamento e definição da melhor arquitetura de rede para sua empresa crescer com estabilidade e segurança.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">📶</div>
+          <h3>Projetos e Wi-Fi Corporativo</h3>
+          <p>Implementação de redes cabeadas e sem fio com foco em cobertura, desempenho, roaming e confiabilidade.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">📊</div>
+          <h3>Gestão e Monitoramento</h3>
+          <p>Acompanhamento contínuo da infraestrutura com Zabbix e Grafana para visibilidade, alertas e tomada de decisão.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">🛡️</div>
+          <h3>Firewall Fortigate</h3>
+          <p>Implantação, políticas de segurança, VPN, segmentação e boas práticas para proteger seu ambiente.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">🌐</div>
+          <h3>MikroTik e Roteamento</h3>
+          <p>Configuração de roteadores, VLANs, regras de acesso, controle de tráfego e otimização de conectividade.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="icon-box">⚙️</div>
+          <h3>Gestão de Redes</h3>
+          <p>Administração do ambiente de rede com foco em disponibilidade, desempenho e padronização operacional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contato">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-grid">
+          <div>
+            <div class="section-label">Contato</div>
+            <h2>Precisa de uma rede mais estável, segura e monitorada?</h2>
+            <p>
+              Fale com a ALX Networks e solicite um orçamento para consultoria, projeto,
+              implementação ou gestão da sua infraestrutura.
+            </p>
+          </div>
+
+          <a class="btn btn-primary" href="https://wa.me/5564993223416?text=Olá,%20quero%20falar%20com%20a%20ALX%20Networks" target="_blank">
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-line">
+        © 2026 ALX Networks • Soluções em redes, segurança e monitoramento.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
