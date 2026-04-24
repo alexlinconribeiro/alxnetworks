@@ -33,13 +33,14 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background:
-        radial-gradient(circle at top right, rgba(255, 153, 0, 0.18), transparent 22%),
-        radial-gradient(circle at left, rgba(255, 123, 0, 0.12), transparent 20%),
-        linear-gradient(#070707, #070707);
-      color: var(--text);
-      line-height: 1.6;
+       font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(255, 153, 0, 0.18), transparent 22%),
+    radial-gradient(circle at left, rgba(255, 123, 0, 0.12), transparent 20%),
+    linear-gradient(#070707, #070707);
+  color: var(--text);
+  line-height: 1.6;
+  padding-top: 88px;
     }
 
     body::before {
@@ -75,13 +76,15 @@
     }
 
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(14px);
-      background: rgba(5, 5, 5, 0.86);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  backdrop-filter: blur(14px);
+  background: rgba(5, 5, 5, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
 
     .nav-wrap {
       min-height: 88px;
@@ -613,9 +616,7 @@
     }
 
     @media (max-width: 768px) {
-      .topbar {
-        position: relative;
-      }
+      
 
       .container {
         padding: 0 18px;
